@@ -20,7 +20,9 @@
     "format:check": "prettier --check .",
     "db:up": "docker compose -f infra/docker-compose.dev.yml up -d",
     "db:down": "docker compose -f infra/docker-compose.dev.yml down",
-    "prepare": "husky"
+    "prepare": "husky",
+    "db:migrate": "npm run db:migrate --workspace=@nigmaworks/api",
+    "db:seed": "npm run db:seed --workspace=@nigmaworks/api"
   },
   "lint-staged": {
     "*.{ts,tsx,js}": [

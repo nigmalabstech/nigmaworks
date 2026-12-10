@@ -1,0 +1,93 @@
+// NigmaWorks database schema. Run `npm run db:migrate -w @nigmaworks/api` after editing.
+
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Admin accounts (used from Phase 5). Created from the CLI, never through a public signup.
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+enum MessageStatus {
+  NEW
+  READ
+  ARCHIVED
+}
+
+/// A message sent through the public contact form.
+model ContactMessage {
+  id         String        @id @default(cuid())
+  name       String
+  email      String
+  company    String?
+  /// One of SERVICE_INTERESTS from @nigmaworks/shared.
+  service    String?
+  message    String
+  status     MessageStatus @default(NEW)
+  /// Salted SHA-256 of the sender's IP: enough to spot abuse without storing the address.
+  ipHash     String?
+  userAgent  String?
+  /// When the notification email went out; null with emailError set if it failed.
+  emailedAt  DateTime?
+  emailError String?
+  createdAt  DateTime      @default(now())
+
+  @@index([status, createdAt])
+}
+
+model TeamMember {
+  id          String   @id @default(cuid())
+  fullName    String
+  role        String
+  bio         String?
+  photoUrl    String?
+  linkedinUrl String?
+  order       Int      @default(0)
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([isPublished, order])
+}
+
+enum ServiceCategory {
+  AI
+  DEVELOPMENT
+}
+
+model Service {
+  id          String          @id @default(cuid())
+  category    ServiceCategory
+  title       String
+  audience    String          @default("")
+  summary     String
+  tags        String[]
+  /// lucide icon name, e.g. "brain".
+  icon        String
+  order       Int             @default(0)
+  isPublished Boolean         @default(true)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  @@index([category, isPublished, order])
+}
+
+/// Public site settings as key/value pairs (fitstyleUrl, contactEmail, phone, whatsapp).
+model SiteSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}

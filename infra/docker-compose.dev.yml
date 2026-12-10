@@ -1,4 +1,5 @@
 # Local development database. Production compose (api + nginx) arrives in Phase 6.
+# Published on port 5433 so it never clashes with a Postgres already installed on 5432.
 services:
   postgres:
     image: postgres:16-alpine
@@ -8,9 +9,10 @@ services:
       POSTGRES_PASSWORD: nigmaworks
       POSTGRES_DB: nigmaworks
     ports:
-      - '5432:5432'
+      - '5433:5432'
     volumes:
       - pgdata:/var/lib/postgresql/data
+      - ./postgres-init:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ['CMD-SHELL', 'pg_isready -U nigmaworks']
       interval: 5s

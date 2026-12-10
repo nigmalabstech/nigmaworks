@@ -8,6 +8,21 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: nigmaworks
+          POSTGRES_PASSWORD: nigmaworks
+          POSTGRES_DB: nigmaworks_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U nigmaworks"
+          --health-interval 5s
+          --health-retries 10
+    env:
+      DATABASE_URL_TEST: postgresql://nigmaworks:nigmaworks@localhost:5432/nigmaworks_test
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

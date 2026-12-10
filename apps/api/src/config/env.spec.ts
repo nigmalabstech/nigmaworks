@@ -11,3 +11,20 @@ describe('loadEnv', () => {
     expect(() => loadEnv({ PORT: 'abc' })).toThrow(/Invalid environment/);
   });
 });
+
+describe('loadEnv in production', () => {
+  it('requires a real IP salt and SMTP settings', () => {
+    expect(() => loadEnv({ NODE_ENV: 'production' })).toThrow(/IP_HASH_SALT[\s\S]*SMTP_HOST/);
+  });
+
+  it('accepts a complete production config', () => {
+    const env = loadEnv({
+      NODE_ENV: 'production',
+      IP_HASH_SALT: 'a-long-random-salt-value',
+      SMTP_HOST: 'mail.example.com',
+      CONTACT_AUTOREPLY: 'false',
+    });
+    expect(env.SMTP_PORT).toBe(587);
+    expect(env.CONTACT_AUTOREPLY).toBe(false);
+  });
+});

@@ -8,3 +8,4 @@ coverage
 .DS_Store
 apps/api/uploads
 *.tsbuildinfo
+apps/api/src/generated

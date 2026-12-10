@@ -15,15 +15,39 @@ The full plan is in [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md).
 
 ## Getting started
 
-Requires Node 22+ and npm 10+. Docker is needed from Phase 3 (database).
+Requires Node 22+, npm 10+ and PostgreSQL (Docker, or any local Postgres 16+).
 
 ```bash
 npm install
-npm run dev        # website on http://localhost:5173
-npm run dev:api    # API on http://localhost:3000/api/v1/health
+cp apps/api/.env.example apps/api/.env
+npm run db:up       # Postgres on localhost:5433 (dev + test databases)
+npm run db:migrate  # create the tables
+npm run db:seed     # team, services and settings (safe to re-run)
+npm run dev:api     # API on http://localhost:3000/api/v1/health
+npm run dev         # website on http://localhost:5173 (proxies /api to the API)
 ```
 
-Copy `apps/api/.env.example` to `apps/api/.env` before running the API outside defaults.
+Using your own Postgres instead of Docker: create `nigmaworks` and `nigmaworks_test` databases
+and point `DATABASE_URL` (and optionally `DATABASE_URL_TEST`) at them.
+
+## API (Phase 3)
+
+| Endpoint                      | Does                                                           |
+| ----------------------------- | -------------------------------------------------------------- |
+| `GET /api/v1/health`          | 200 when the API and database are up, 503 otherwise            |
+| `GET /api/v1/team`            | Published team members, in order                               |
+| `GET /api/v1/services`        | Published services; `?category=AI` or `DEVELOPMENT`            |
+| `GET /api/v1/settings/public` | Fitstyle URL, contact email, phone, WhatsApp                   |
+| `POST /api/v1/contact`        | Saves a message and emails the team (5 per 15 min per visitor) |
+
+- Request bodies are validated with the zod schemas in `packages/shared`, the same ones the
+  website uses.
+- Contact messages are always saved first; email goes out in the background. If SMTP fails, the
+  error is stored on the message for the admin inbox (Phase 5).
+- Without `SMTP_HOST`, emails are logged instead of sent. Production refuses to start without
+  SMTP settings and a real `IP_HASH_SALT`.
+- Sender IPs are stored only as salted hashes.
+- The e2e tests (`apps/api/test`) run against `nigmaworks_test` and empty it between tests.
 
 ## Scripts (run from the repo root)
 
@@ -34,6 +58,8 @@ Copy `apps/api/.env.example` to `apps/api/.env` before running the API outside d
 | `npm test`                          | Vitest across all workspaces     |
 | `npm run build`                     | Production builds                |
 | `npm run db:up` / `npm run db:down` | Start / stop local PostgreSQL    |
+| `npm run db:migrate`                | Apply / create migrations        |
+| `npm run db:seed`                   | Load starting content            |
 
 ## Design system
 
