@@ -301,3 +301,16 @@ describe('admin accessibility', () => {
     ).toEqual([]);
   });
 });
+
+describe('tab titles', () => {
+  it('names the admin page in the browser tab', async () => {
+    mockApi({
+      'GET /auth/me': { body: ME },
+      'GET /admin/messages': { body: messages },
+      'GET /admin/team': { body: team },
+    });
+    renderAdmin('/admin/team');
+    await screen.findByRole('heading', { name: 'Team' });
+    expect(document.title).toBe('Team · NigmaWorks admin');
+  });
+});

@@ -56,7 +56,7 @@ export function headTags(siteUrl: string | undefined): string {
     name: 'NigmaWorks',
     description: DESCRIPTION,
     slogan: 'You ask. We build.',
-    ...(siteUrl && { url: abs('/'), logo: abs('/apple-touch-icon.png') }),
+    ...(siteUrl && { url: abs('/'), logo: abs('/icon-512.png') }),
     email: fallbackSettings.contactEmail,
     telephone: fallbackSettings.phone,
     address: { '@type': 'PostalAddress', addressCountry: 'NG' },

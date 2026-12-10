@@ -302,3 +302,6 @@ export function Loading({ label = 'Loading…' }: { label?: string }) {
     </p>
   );
 }
+
+/** Tab-title suffix for admin pages, e.g. "Team · NigmaWorks admin". */
+export const ADMIN_TITLE = 'NigmaWorks admin';

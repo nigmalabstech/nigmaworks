@@ -27,6 +27,8 @@ import {
   TextField,
   useNotify,
 } from './ui';
+import { ADMIN_TITLE } from './ui';
+import { usePageTitle } from '@/hooks/usePageTitle';
 
 type FormIn = z.input<typeof teamMemberInputSchema>;
 type FormOut = z.output<typeof teamMemberInputSchema>;
@@ -38,6 +40,7 @@ const photoFor = (m: Pick<AdminTeamMember, 'id' | 'photoUrl'>) =>
   m.photoUrl ?? bundledPhotos[m.id] ?? undefined;
 
 export function TeamPage() {
+  usePageTitle('Team', ADMIN_TITLE);
   const notify = useNotify();
   const { data: team, isPending, error } = useAdminTeam();
   const [editing, setEditing] = useState<AdminTeamMember | 'new' | null>(null);

@@ -1,0 +1,19 @@
+{
+  "name": "NigmaWorks",
+  "short_name": "NigmaWorks",
+  "description": "AI video, custom AI models and web, mobile and desktop apps, built in Nigeria.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f8fe",
+  "theme_color": "#232770",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

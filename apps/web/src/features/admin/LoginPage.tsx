@@ -12,8 +12,11 @@ import { adminRequest, errorMessage } from './api';
 import { useNoIndex } from './AdminLayout';
 import { adminKeys, useMe } from './hooks';
 import { ErrorNote, Loading, TextField } from './ui';
+import { ADMIN_TITLE } from './ui';
+import { usePageTitle } from '@/hooks/usePageTitle';
 
 export function LoginPage() {
+  usePageTitle('Sign in', ADMIN_TITLE);
   useNoIndex();
   const navigate = useNavigate();
   const location = useLocation();

@@ -17,6 +17,8 @@ import { Button, buttonClass } from '@/components/ui/Button';
 import { adminRequest, errorMessage } from './api';
 import { adminKeys, useAdminMutation, useMessages, type MessageFilter } from './hooks';
 import { ConfirmDialog, ErrorNote, Loading, PageHeader, useNotify } from './ui';
+import { ADMIN_TITLE } from './ui';
+import { usePageTitle } from '@/hooks/usePageTitle';
 
 const FILTERS: { value: MessageFilter; label: string }[] = [
   { value: 'inbox', label: 'Inbox' },
@@ -39,6 +41,7 @@ function EmailStatus({ msg }: { msg: AdminMessage }) {
 }
 
 export function InboxPage() {
+  usePageTitle('Inbox', ADMIN_TITLE);
   const [params, setParams] = useSearchParams();
   const filter = (FILTERS.find((f) => f.value === params.get('filter'))?.value ??
     'inbox') as MessageFilter;

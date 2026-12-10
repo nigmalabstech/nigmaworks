@@ -7,8 +7,11 @@ import { formatPhone } from '@/lib/content';
 import { adminRequest, errorMessage } from './api';
 import { adminKeys, useAdminMutation, useAdminSettings } from './hooks';
 import { ErrorNote, Loading, PageHeader, TextField, useNotify } from './ui';
+import { ADMIN_TITLE } from './ui';
+import { usePageTitle } from '@/hooks/usePageTitle';
 
 export function SettingsPage() {
+  usePageTitle('Settings', ADMIN_TITLE);
   const notify = useNotify();
   const { data, isPending, error } = useAdminSettings();
   const {

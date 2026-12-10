@@ -1,4 +1,5 @@
 import { Logo } from '@/components/brand/Logo';
+import { usePageTitle } from '@/hooks/usePageTitle';
 
 const SEMANTIC = [
   ['bg', 'Page background'],
@@ -44,6 +45,7 @@ function Swatch({ name, cssVar, note }: { name: string; cssVar: string; note?: s
 
 /** Internal reference page for the design system. Not linked from the public nav. */
 export function StyleGuide() {
+  usePageTitle('Style guide');
   return (
     <div className="mx-auto max-w-6xl space-y-16 px-4 py-12 sm:px-6">
       <header>

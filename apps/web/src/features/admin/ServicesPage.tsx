@@ -28,6 +28,8 @@ import {
   inputClass,
   useNotify,
 } from './ui';
+import { ADMIN_TITLE } from './ui';
+import { usePageTitle } from '@/hooks/usePageTitle';
 
 type FormIn = z.input<typeof serviceInputSchema>;
 type FormOut = z.output<typeof serviceInputSchema>;
@@ -50,6 +52,7 @@ const ICON_LABELS: Record<string, string> = {
 };
 
 export function ServicesPage() {
+  usePageTitle('Services', ADMIN_TITLE);
   const notify = useNotify();
   const { data: services, isPending, error } = useAdminServices();
   const [editing, setEditing] = useState<AdminService | Service['category'] | null>(null);
