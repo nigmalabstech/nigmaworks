@@ -51,6 +51,9 @@
   --focus-ring: light-dark(#3f45b0, #ffb000);
   --logo-word: light-dark(#232770, #eef0ff);
   --logo-word-2: light-dark(#3f45b0, #aeb3f8);
+  /* WhatsApp's brand green; dark text keeps it readable (white on #25d366 fails AA). */
+  --whatsapp: #25d366;
+  --on-whatsapp: #06301a;
 
   /* Hero gradient, from the poster */
   --hero-from: light-dark(#d4f3fd, #1b1f55);
@@ -100,6 +103,8 @@
   --color-highlight: var(--highlight);
   --color-secondary: var(--secondary);
   --color-on-secondary: var(--on-secondary);
+  --color-whatsapp: var(--whatsapp);
+  --color-on-whatsapp: var(--on-whatsapp);
   --color-focus: var(--focus-ring);
 
   --color-brand-indigo-950: var(--brand-indigo-950);
@@ -277,6 +282,136 @@
     70%,
     100% {
       transform: scaleX(1);
+    }
+  }
+}
+
+/*
+ * Animated footer logo (components/brand/AnimatedLogo.tsx).
+ * Timeline: pieces snap in 0–1.2s, the amber piece lands at ~2s with a squash, the square
+ * "thunks", a ring and sparks burst, then the wordmark rises in.
+ */
+@layer components {
+  .flogo-piece,
+  .flogo-final,
+  .flogo-thunk,
+  .flogo-ring,
+  .flogo-spark,
+  .flogo-letter {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  /* Before it scrolls into view: hide everything that will animate in. */
+  .flogo-wait .flogo-piece,
+  .flogo-wait .flogo-final,
+  .flogo-wait .flogo-letter,
+  .flogo-wait .flogo-ring,
+  .flogo-wait .flogo-spark {
+    opacity: 0;
+  }
+
+  .flogo-play .flogo-piece {
+    animation: flogo-snap 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+
+  .flogo-play .flogo-final {
+    animation: flogo-drop 0.95s cubic-bezier(0.22, 1, 0.36, 1) 1.15s both;
+  }
+
+  .flogo-play .flogo-thunk {
+    animation: flogo-thunk 0.45s ease-out 1.95s both;
+  }
+
+  .flogo-play .flogo-ring {
+    animation: flogo-ring 0.75s ease-out 1.95s both;
+  }
+
+  .flogo-play .flogo-spark {
+    animation: flogo-spark 0.8s cubic-bezier(0.16, 1, 0.3, 1) 1.95s both;
+  }
+
+  .flogo-play .flogo-letter {
+    animation: flogo-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes flogo-snap {
+    0% {
+      opacity: 0;
+      transform: translate(var(--fx), var(--fy)) rotate(var(--fr)) scale(0.6);
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes flogo-drop {
+    0% {
+      opacity: 0;
+      transform: translate(260px, -230px) rotate(160deg) scale(1.35);
+    }
+    25% {
+      opacity: 1;
+    }
+    70% {
+      transform: translate(0, -16px) rotate(-8deg) scale(1.02);
+    }
+    84% {
+      transform: translate(0, 4px) scale(1.06, 0.92);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes flogo-thunk {
+    0%,
+    100% {
+      transform: none;
+    }
+    35% {
+      transform: scale(0.965);
+    }
+    70% {
+      transform: scale(1.02);
+    }
+  }
+
+  @keyframes flogo-ring {
+    0% {
+      opacity: 0.9;
+      transform: scale(0.3);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(4.2);
+    }
+  }
+
+  @keyframes flogo-spark {
+    0% {
+      opacity: 1;
+      transform: translate(0, 0) scale(1) rotate(0deg);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(var(--dx), var(--dy)) scale(0.2) rotate(140deg);
+    }
+  }
+
+  @keyframes flogo-rise {
+    0% {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
     }
   }
 }

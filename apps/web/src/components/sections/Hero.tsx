@@ -1,6 +1,8 @@
 import { ArrowRight } from 'lucide-react';
 import { ButtonLink } from '@/components/ui/Button';
-import { HeroShapes } from '@/components/illustrations/HeroShapes';
+import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
+import { WorkCollage } from '@/components/illustrations/WorkCollage';
+import { whatsappHref } from '@/content/site';
 
 export function Hero() {
   return (
@@ -8,7 +10,7 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="relative overflow-hidden bg-gradient-to-b from-[var(--hero-from)] to-[var(--hero-to)]"
     >
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-16 pb-20 sm:px-6 sm:pt-24 lg:grid-cols-[1.15fr_1fr] lg:pb-28">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-16 pb-20 sm:px-6 sm:pt-24 lg:grid-cols-[1.1fr_1fr] lg:pb-28">
         <div>
           <p className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/70 px-3 py-1 text-sm font-medium text-heading">
             <span className="size-2 rounded-full bg-brand-mint-400" aria-hidden="true" />
@@ -28,15 +30,25 @@ export function Hero() {
             <ButtonLink href="#contact">
               Start a project <ArrowRight aria-hidden="true" className="size-4" />
             </ButtonLink>
-            <ButtonLink href="#ai-services" variant="outline">
-              Explore our services
+            <ButtonLink
+              href={whatsappHref()}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="whatsapp"
+            >
+              <WhatsAppIcon className="size-5" /> Chat on WhatsApp
+              <span className="sr-only">(opens in a new tab)</span>
             </ButtonLink>
           </div>
-          <p className="mt-12 font-display text-sm font-semibold tracking-[0.3em] text-heading uppercase">
-            You ask. <span className="text-highlight">We build.</span>
+          <p className="mt-6 text-sm text-muted">
+            Or{' '}
+            <a href="#work" className="font-semibold">
+              see what we've built
+            </a>
+            .
           </p>
         </div>
-        <HeroShapes className="mx-auto w-full max-w-md lg:max-w-none" />
+        <WorkCollage className="mx-auto max-w-lg lg:max-w-none" />
       </div>
     </section>
   );

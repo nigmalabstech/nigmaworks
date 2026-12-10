@@ -1,7 +1,9 @@
 import { Suspense, lazy, useState } from 'react';
-import { Copy, Mail, MessageCircle, Phone } from 'lucide-react';
+import { Copy, Mail, Phone } from 'lucide-react';
+import { ButtonLink } from '@/components/ui/Button';
+import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
 import { Section } from '@/components/ui/Section';
-import { phoneDisplay, settings } from '@/content/site';
+import { phoneDisplay, settings, whatsappHref } from '@/content/site';
 
 const ContactForm = lazy(() => import('./ContactForm'));
 
@@ -41,6 +43,22 @@ export function Contact() {
         {/* Direct contact options */}
         <aside aria-label="Other ways to reach us" className="space-y-4">
           <div className="rounded-3xl border border-border bg-surface p-6">
+            <h3 className="font-semibold">Prefer to chat?</h3>
+            <p className="mt-1 text-sm text-muted">
+              Message us on WhatsApp. We'll start the chat with a short hello you can edit.
+            </p>
+            <ButtonLink
+              href={whatsappHref()}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="whatsapp"
+              className="mt-4 w-full"
+            >
+              <WhatsAppIcon className="size-5" /> Chat on WhatsApp
+              <span className="sr-only">(opens in a new tab)</span>
+            </ButtonLink>
+          </div>
+          <div className="rounded-3xl border border-border bg-surface p-6">
             <div className="flex items-start gap-4">
               <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-surface-tint text-primary">
                 <Mail aria-hidden="true" className="size-5" />
@@ -72,23 +90,6 @@ export function Contact() {
               <div>
                 <h3 className="font-semibold">Phone</h3>
                 <a href={`tel:${settings.phone}`}>{phoneDisplay}</a>
-              </div>
-            </div>
-          </div>
-          <div className="rounded-3xl border border-border bg-surface p-6">
-            <div className="flex items-start gap-4">
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-surface-tint text-primary">
-                <MessageCircle aria-hidden="true" className="size-5" />
-              </span>
-              <div>
-                <h3 className="font-semibold">WhatsApp</h3>
-                <a
-                  href={`https://wa.me/${settings.whatsapp}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Chat with us<span className="sr-only"> on WhatsApp (opens in a new tab)</span>
-                </a>
               </div>
             </div>
           </div>

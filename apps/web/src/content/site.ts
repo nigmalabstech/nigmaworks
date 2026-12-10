@@ -17,10 +17,15 @@ export const settings: SiteSettings = {
 /** 09169092924 → "0916 909 2924" for display. */
 export const phoneDisplay = '0916 909 2924';
 
+/** WhatsApp chat link with a friendly opening message the visitor can edit before sending. */
+export function whatsappHref(message = "Hi NigmaWorks, I'd like to talk about a project.") {
+  return `https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(message)}`;
+}
+
 export const navLinks = [
+  { id: 'work', label: 'Work' },
   { id: 'ai-services', label: 'AI Services' },
   { id: 'development', label: 'Development' },
-  { id: 'fitstyle', label: 'Fitstyle' },
   { id: 'team', label: 'Team' },
   { id: 'contact', label: 'Contact' },
 ] as const;

@@ -16,6 +16,11 @@ describe('Fitstyle section', () => {
     expect(link).toHaveAttribute('rel', expect.stringContaining('noopener'));
   });
 
+  it('is a labelled case study article', () => {
+    render(<Fitstyle url="" />);
+    expect(screen.getByRole('article', { name: /fitstyle: your style/i })).toBeInTheDocument();
+  });
+
   it('describes the illustration for screen readers', () => {
     render(<Fitstyle url="" />);
     expect(screen.getByRole('img', { name: /woman holding up her phone/i })).toBeInTheDocument();

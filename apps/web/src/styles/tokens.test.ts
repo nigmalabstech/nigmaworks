@@ -53,6 +53,7 @@ const pairs: [fg: string, bg: string, min: number][] = [
   ['on-primary', 'primary-hover', TEXT],
   ['on-secondary', 'secondary', TEXT],
   ['on-accent', 'accent', TEXT],
+  ['on-whatsapp', 'whatsapp', TEXT],
   ['highlight', 'bg', TEXT],
   ['highlight', 'hero-from', TEXT],
   ['highlight', 'hero-to', TEXT],

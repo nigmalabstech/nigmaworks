@@ -1,6 +1,6 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes } from 'react';
 
-type Variant = 'primary' | 'secondary' | 'accent' | 'outline';
+type Variant = 'primary' | 'secondary' | 'accent' | 'outline' | 'whatsapp';
 
 const base =
   'inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 font-semibold no-underline transition-colors disabled:cursor-not-allowed disabled:opacity-60';
@@ -10,6 +10,7 @@ const variants: Record<Variant, string> = {
   secondary: 'bg-secondary text-on-secondary hover:brightness-110',
   accent: 'bg-accent text-on-accent hover:brightness-105',
   outline: 'border border-border bg-surface text-heading hover:bg-surface-tint',
+  whatsapp: 'bg-whatsapp text-on-whatsapp hover:brightness-105',
 };
 
 export function buttonClass(variant: Variant = 'primary', extra = '') {

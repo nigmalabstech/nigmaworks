@@ -11,13 +11,43 @@ describe('Home page', () => {
     expect(screen.getByRole('main')).toBeInTheDocument();
     expect(screen.getByRole('contentinfo')).toBeInTheDocument();
     for (const name of [
+      /things we've built/i,
       /put ai to work/i,
       /cross-platform solutions/i,
-      /fitstyle: your style/i,
       /putting the pieces together/i,
       /build something together/i,
+      /have an idea\? let's build it/i,
     ]) {
       expect(screen.getByRole('region', { name })).toBeInTheDocument();
+    }
+  });
+
+  it('shows real work first: hero collage and the Work section with Fitstyle and the film', () => {
+    renderHome();
+    const hero = screen.getByRole('region', { name: /we build what your brand needs/i });
+    expect(
+      within(hero).getByRole('img', { name: /still from our ai-made film/i }),
+    ).toBeInTheDocument();
+    expect(
+      within(hero).getByRole('img', { name: /fitstyle app's discover screen/i }),
+    ).toBeInTheDocument();
+
+    const work = screen.getByRole('region', { name: /things we've built/i });
+    expect(
+      within(work).getByRole('article', { name: /fitstyle: your style/i }),
+    ).toBeInTheDocument();
+    expect(within(work).getByRole('button', { name: /play the film/i })).toBeInTheDocument();
+    expect(screen.getByRole('navigation', { name: 'Main' })).toHaveTextContent(/work/i);
+  });
+
+  it('offers WhatsApp as a main contact option with a pre-filled message', () => {
+    renderHome();
+    const links = screen.getAllByRole('link', { name: /chat on whatsapp/i });
+    // Hero, contact section and closing band.
+    expect(links.length).toBeGreaterThanOrEqual(3);
+    for (const link of links) {
+      expect(link.getAttribute('href')).toMatch(/^https:\/\/wa\.me\/2349169092924\?text=/);
+      expect(link).toHaveAttribute('rel', expect.stringContaining('noopener'));
     }
   });
 

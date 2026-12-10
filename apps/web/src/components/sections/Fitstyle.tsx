@@ -14,29 +14,30 @@ interface FitstyleProps {
   url: string;
 }
 
+/** Featured case study inside the Work section. */
 export function Fitstyle({ url }: FitstyleProps) {
   return (
-    <section
+    <article
       id="fitstyle"
       aria-labelledby="fitstyle-title"
-      className="scroll-mt-16 overflow-hidden"
+      className="scroll-mt-20 overflow-hidden rounded-3xl border border-border bg-surface shadow-sm"
     >
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 sm:py-24 lg:grid-cols-2">
+      <div className="grid items-center gap-10 p-6 sm:p-10 lg:grid-cols-2">
         <Reveal className="order-2 lg:order-1">
           <FitstyleHero className="mx-auto w-full max-w-md" />
         </Reveal>
 
         <div className="order-1 lg:order-2">
           <p className="text-sm font-semibold tracking-[0.2em] text-primary uppercase">
-            Featured project
+            Featured project · Mobile app
           </p>
-          <h2 id="fitstyle-title" className="mt-3 text-3xl font-bold sm:text-4xl">
+          <h3 id="fitstyle-title" className="mt-3 text-3xl font-bold sm:text-4xl">
             Fitstyle: your style, discovered
-          </h2>
+          </h3>
           <p className="mt-4 text-lg text-muted">
             We designed and built Fitstyle, a fashion app where people find outfit inspiration, shop
-            the look and share their own fits. It shows how we take an idea from sketch to an app
-            people love to open.
+            the look and share their own fits. It shows how we take an idea from first sketch to a
+            polished, cross-platform app.
           </p>
           <ul className="mt-8 space-y-3">
             {HIGHLIGHTS.map((h) => (
@@ -61,6 +62,6 @@ export function Fitstyle({ url }: FitstyleProps) {
           </div>
         </div>
       </div>
-    </section>
+    </article>
   );
 }

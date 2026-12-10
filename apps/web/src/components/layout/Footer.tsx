@@ -1,14 +1,14 @@
-import { Mail, MessageCircle, Phone } from 'lucide-react';
-import { Logo } from '@/components/brand/Logo';
-import { navLinks, phoneDisplay, settings } from '@/content/site';
+import { Mail, Phone } from 'lucide-react';
+import { AnimatedLogo } from '@/components/brand/AnimatedLogo';
+import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
+import { navLinks, phoneDisplay, settings, whatsappHref } from '@/content/site';
 
 export function Footer() {
   return (
     <footer className="border-t border-border bg-surface">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <Logo title="NigmaWorks" className="h-12 w-auto" />
-          <p className="mt-4 font-display text-lg font-semibold tracking-[0.2em] text-heading uppercase">
+          <p className="font-display text-lg font-semibold tracking-[0.2em] text-heading uppercase">
             You ask. <span className="text-highlight">We build.</span>
           </p>
           <p className="mt-2 max-w-xs text-sm text-muted">
@@ -51,12 +51,12 @@ export function Footer() {
             </li>
             <li>
               <a
-                href={`https://wa.me/${settings.whatsapp}`}
+                href={whatsappHref()}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2"
               >
-                <MessageCircle aria-hidden="true" className="size-4 shrink-0" />
+                <WhatsAppIcon className="size-4 shrink-0" />
                 WhatsApp us
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
@@ -68,6 +68,10 @@ export function Footer() {
         <p className="mx-auto max-w-6xl px-4 py-6 text-sm text-muted sm:px-6">
           © {new Date().getFullYear()} NigmaWorks. Proudly built in Nigeria.
         </p>
+      </div>
+      {/* Signature: the full logo at (almost) full width, assembling itself as you arrive. */}
+      <div className="mx-auto max-w-6xl px-4 pt-4 pb-10 sm:px-6 sm:pb-14">
+        <AnimatedLogo />
       </div>
     </footer>
   );
