@@ -10,7 +10,8 @@ import {
 } from '@nigmaworks/shared';
 import type { ContactMessageInput } from '@nigmaworks/shared';
 import { Button } from '@/components/ui/Button';
-import { settings } from '@/content/site';
+import { ApiError, apiPost } from '@/lib/api';
+import { useSettings } from '@/lib/content';
 import { useContactPrefill } from '@/lib/contactPrefill';
 
 /**
@@ -18,7 +19,7 @@ import { useContactPrefill } from '@/lib/contactPrefill';
  * the initial bundle.
  */
 
-type Status = 'idle' | 'sending' | 'sent' | 'error';
+type Status = 'idle' | 'sending' | 'sent' | 'error' | 'rate-limited';
 
 const FIELD_LABELS: Record<string, string> = {
   name: 'Your name',
@@ -32,12 +33,7 @@ const MESSAGE_MAX = 5000;
 const emptyToUndefined = (v: unknown) => (v === '' ? undefined : v);
 
 export async function submitContact(data: ContactMessageInput): Promise<void> {
-  const res = await fetch('/api/v1/contact', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(data),
-  });
-  if (!res.ok) throw new Error(`Contact request failed (${res.status})`);
+  await apiPost('/contact', data);
 }
 
 const inputClass =
@@ -54,6 +50,7 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 
 export default function ContactForm() {
   const { service } = useContactPrefill();
+  const { contactEmail } = useSettings();
   const [status, setStatus] = useState<Status>('idle');
   const [sentTo, setSentTo] = useState('');
   const [summaryErrors, setSummaryErrors] = useState<FieldErrors<ContactMessageInput>>({});
@@ -65,6 +62,7 @@ export default function ContactForm() {
     register,
     handleSubmit,
     setValue,
+    setError,
     control,
     reset,
     formState: { errors },
@@ -93,7 +91,25 @@ export default function ContactForm() {
       setSentTo(data.email);
       setStatus('sent');
       reset();
-    } catch {
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 429) {
+        setStatus('rate-limited');
+        return;
+      }
+      // The API checks the same rules as this form, so this is rare; show its reasons inline.
+      const fieldErrors = err instanceof ApiError && err.status === 400 ? err.fieldErrors : {};
+      const known = Object.entries(fieldErrors).filter(([k]) => k in FIELD_LABELS);
+      if (known.length > 0) {
+        const errs: FieldErrors<ContactMessageInput> = {};
+        for (const [field, message] of known) {
+          const name = field as keyof ContactMessageInput;
+          setError(name, { type: 'server', message });
+          errs[name] = { type: 'server', message };
+        }
+        setStatus('idle');
+        onInvalid(errs);
+        return;
+      }
       setStatus('error');
     }
   };
@@ -270,7 +286,18 @@ export default function ContactForm() {
               <h3 className="font-semibold">We couldn't send your message</h3>
               <p className="mt-1 text-sm">
                 Something went wrong on our side. Please try again, or email us directly at{' '}
-                <a href={`mailto:${settings.contactEmail}`}>{settings.contactEmail}</a>.
+                <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+              </p>
+            </div>
+          )}
+          {status === 'rate-limited' && (
+            <div role="alert" className="mt-8 rounded-2xl border-2 border-secondary p-4">
+              <h3 className="font-semibold">You've sent several messages in a short time</h3>
+              <p className="mt-1 text-sm">
+                To keep spam out, we limit how often the form can be used. Please try again in 15
+                minutes, or email us directly at{' '}
+                <a href={`mailto:${contactEmail}`}>{contactEmail}</a>. Your message is still in the
+                form.
               </p>
             </div>
           )}

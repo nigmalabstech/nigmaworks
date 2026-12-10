@@ -3,7 +3,7 @@ import { Copy, Mail, Phone } from 'lucide-react';
 import { ButtonLink } from '@/components/ui/Button';
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
 import { Section } from '@/components/ui/Section';
-import { phoneDisplay, settings, whatsappHref } from '@/content/site';
+import { useSettings } from '@/lib/content';
 
 const ContactForm = lazy(() => import('./ContactForm'));
 
@@ -20,6 +20,8 @@ function FormSkeleton() {
 }
 
 export function Contact() {
+  const settings = useSettings();
+  const { phoneDisplay, whatsappHref } = settings;
   const [copied, setCopied] = useState(false);
 
   const copyEmail = async () => {

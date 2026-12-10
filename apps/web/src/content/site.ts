@@ -3,8 +3,9 @@ import ceoPhoto from '@/assets/team/oluwatobiloba-akinkuotu.jpg?w=400&format=web
 import ctoPhoto from '@/assets/team/adara-ademide.jpg?w=400&format=webp&imagetools';
 
 /**
- * Bundled site content. The API serves the same data from Phase 4 onwards;
- * this stays as the fallback when the API is slow or down.
+ * Bundled site content, matching the API's seed (apps/api/src/content/defaults.ts).
+ * Shown instantly on first paint and kept whenever the API is slow or down; read it through
+ * the hooks in lib/content.ts rather than importing it directly.
  */
 
 export const settings: SiteSettings = {
@@ -13,14 +14,6 @@ export const settings: SiteSettings = {
   phone: '+2349169092924',
   whatsapp: '2349169092924',
 };
-
-/** 09169092924 → "0916 909 2924" for display. */
-export const phoneDisplay = '0916 909 2924';
-
-/** WhatsApp chat link with a friendly opening message the visitor can edit before sending. */
-export function whatsappHref(message = "Hi NigmaWorks, I'd like to talk about a project.") {
-  return `https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(message)}`;
-}
 
 export const navLinks = [
   { id: 'work', label: 'Work' },
@@ -32,19 +25,23 @@ export const navLinks = [
 
 export type SectionId = (typeof navLinks)[number]['id'];
 
+/** Photos shipped with the site, by team member id, used until one is uploaded in the admin. */
+export const bundledPhotos: Record<string, string> = {
+  oluwatobiloba: ceoPhoto,
+  adara: ctoPhoto,
+};
+
 export const team: TeamMember[] = [
   {
     id: 'oluwatobiloba',
     fullName: 'Akinkuotu Oluwatobiloba Daniel',
     role: 'Founder & CEO',
-    photoUrl: ceoPhoto,
     order: 0,
   },
   {
     id: 'adara',
     fullName: 'Adara Gladness Ademide',
     role: 'Co-founder & CTO',
-    photoUrl: ctoPhoto,
     order: 1,
   },
   {
@@ -61,10 +58,9 @@ export const team: TeamMember[] = [
   },
 ];
 
-export const aiServices: (Service & { interest: 'ai-video' | 'ai-model-training' })[] = [
+export const services: Service[] = [
   {
     id: 'ai-video',
-    interest: 'ai-video',
     category: 'AI',
     title: 'AI Video Creation',
     audience: 'For businesses and individuals',
@@ -76,7 +72,6 @@ export const aiServices: (Service & { interest: 'ai-video' | 'ai-model-training'
   },
   {
     id: 'ai-model-training',
-    interest: 'ai-model-training',
     category: 'AI',
     title: 'AI Model Training',
     audience: 'For AI startups and individuals',
@@ -86,31 +81,37 @@ export const aiServices: (Service & { interest: 'ai-video' | 'ai-model-training'
     icon: 'brain',
     order: 1,
   },
-];
-
-export const platforms = [
   {
     id: 'web',
-    interest: 'web',
+    category: 'DEVELOPMENT',
     title: 'Web',
+    audience: 'For individuals and businesses',
     summary: 'Fast, accessible websites and web apps that look sharp on every screen.',
+    tags: [],
     icon: 'globe',
+    order: 0,
   },
   {
     id: 'mobile',
-    interest: 'mobile',
+    category: 'DEVELOPMENT',
     title: 'Mobile',
+    audience: 'For individuals and businesses',
     summary: 'Android and iOS apps from one codebase, built for real-world networks.',
+    tags: [],
     icon: 'smartphone',
+    order: 1,
   },
   {
     id: 'desktop',
-    interest: 'desktop',
+    category: 'DEVELOPMENT',
     title: 'Desktop',
+    audience: 'For individuals and businesses',
     summary: 'Windows, macOS and Linux tools that make everyday work simpler.',
+    tags: [],
     icon: 'monitor',
+    order: 2,
   },
-] as const;
+];
 
 export const processSteps = [
   { title: 'Discover', text: 'We learn your goals, users and constraints.' },

@@ -3,7 +3,11 @@ import { RootLayout } from '@/components/layout/RootLayout';
 import { Home } from '@/pages/Home';
 import { StyleGuide } from '@/pages/StyleGuide';
 import { NotFound } from '@/pages/NotFound';
+import { QueryClientProvider } from '@tanstack/react-query';
 import { ThemeProvider } from '@/lib/theme';
+import { createQueryClient } from '@/lib/queryClient';
+
+const queryClient = createQueryClient();
 
 const router = createBrowserRouter([
   {
@@ -18,8 +22,10 @@ const router = createBrowserRouter([
 
 export function App() {
   return (
-    <ThemeProvider>
-      <RouterProvider router={router} />
-    </ThemeProvider>
+    <QueryClientProvider client={queryClient}>
+      <ThemeProvider>
+        <RouterProvider router={router} />
+      </ThemeProvider>
+    </QueryClientProvider>
   );
 }

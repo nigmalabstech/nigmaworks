@@ -4,8 +4,11 @@ import { z } from 'zod';
 import { ZodValidationPipe } from '../common/zod-validation.pipe.js';
 import { ContentService } from './content.service.js';
 
-/** Short shared caching: browsers and nginx may reuse responses for a minute. */
-const PUBLIC_CACHE = 'public, max-age=60, stale-while-revalidate=600';
+/**
+ * Browsers keep a copy but check it on every visit. Express adds an ETag, so an unchanged
+ * response comes back as a tiny 304, and admin edits show up straight away.
+ */
+const PUBLIC_CACHE = 'public, no-cache';
 
 const servicesQuery = z.object({ category: z.enum(SERVICE_CATEGORIES).optional() });
 

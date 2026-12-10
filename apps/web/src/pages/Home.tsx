@@ -4,16 +4,17 @@ import { Development } from '@/components/sections/Development';
 import { Work } from '@/components/sections/Work';
 import { Team } from '@/components/sections/Team';
 import { Contact } from '@/components/sections/Contact';
-import { settings, team } from '@/content/site';
+import { useSettings } from '@/lib/content';
 
 export function Home() {
+  const { fitstyleUrl } = useSettings();
   return (
     <>
       <Hero />
-      <Work fitstyleUrl={settings.fitstyleUrl} />
+      <Work fitstyleUrl={fitstyleUrl} />
       <AiServices />
       <Development />
-      <Team members={team} />
+      <Team />
       <Contact />
     </>
   );

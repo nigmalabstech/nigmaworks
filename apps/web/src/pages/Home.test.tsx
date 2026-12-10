@@ -2,6 +2,7 @@ import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import axe from 'axe-core';
 import { renderHome } from '@/test/renderApp';
+import { mockApi } from '@/test/api';
 
 describe('Home page', () => {
   it('has the expected landmarks, one h1 and every section', () => {
@@ -109,5 +110,45 @@ describe('Home page', () => {
       (v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`,
     );
     expect(summary).toEqual([]);
+  });
+
+  it('shows live content from the API once it arrives', async () => {
+    mockApi({
+      'GET /settings/public': {
+        body: {
+          fitstyleUrl: 'https://fitstyle.example',
+          contactEmail: 'nigmalabstech@gmail.com',
+          phone: '+2349169092924',
+          whatsapp: '2349169092924',
+        },
+      },
+      'GET /team': {
+        body: [{ id: 'new-hire', fullName: 'New Person', role: 'Product Designer', order: 0 }],
+      },
+      'GET /services': {
+        body: [
+          {
+            id: 'ai-voice',
+            category: 'AI',
+            title: 'AI Voiceovers',
+            audience: 'For creators',
+            summary: 'Natural voiceovers in many languages.',
+            tags: ['Voice'],
+            icon: 'unknown-icon',
+            order: 0,
+          },
+        ],
+      },
+    });
+    renderHome();
+
+    expect(await screen.findByRole('link', { name: /visit fitstyle/i })).toHaveAttribute(
+      'href',
+      'https://fitstyle.example',
+    );
+    expect(await screen.findByRole('heading', { name: 'New Person' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'AI Voiceovers' })).toBeInTheDocument();
+    // A service the site has no artwork for still renders, without a media panel.
+    expect(screen.queryByRole('heading', { name: 'AI Video Creation' })).not.toBeInTheDocument();
   });
 });

@@ -28,7 +28,13 @@ describe('public content', () => {
     const res = await request(app.getHttpServer()).get('/api/v1/team').expect(200);
     expect(res.body.map((m: { id: string }) => m.id)).toEqual(teamSeed.map((m) => m.id));
     for (const member of res.body) expect(teamMemberSchema.parse(member)).toEqual(member);
-    expect(res.headers['cache-control']).toContain('max-age=60');
+    expect(res.headers['cache-control']).toBe('public, no-cache');
+    // Revalidation is cheap: the same ETag gets a 304 with no body.
+    const again = await request(app.getHttpServer())
+      .get('/api/v1/team')
+      .set('If-None-Match', res.headers.etag!)
+      .expect(304);
+    expect(again.text).toBe('');
   });
 
   it('lists services, optionally filtered by category', async () => {

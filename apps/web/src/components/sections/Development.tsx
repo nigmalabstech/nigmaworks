@@ -2,13 +2,15 @@ import { Sparkles } from 'lucide-react';
 import { Section } from '@/components/ui/Section';
 import { Reveal } from '@/components/ui/Reveal';
 import { ICONS } from '@/components/ui/icons';
-import { platforms, processSteps } from '@/content/site';
+import { processSteps } from '@/content/site';
+import { serviceInterest, useServices } from '@/lib/content';
 import { useContactPrefill } from '@/lib/contactPrefill';
 
 const TILE_ACCENTS = ['bg-brand-mint-400', 'bg-brand-sun-300', 'bg-brand-peach-300'];
 
 export function Development() {
   const { setService } = useContactPrefill();
+  const platforms = useServices('DEVELOPMENT');
 
   return (
     <Section
@@ -26,7 +28,7 @@ export function Development() {
               <Reveal className="h-full">
                 <a
                   href="#contact"
-                  onClick={() => setService(p.interest)}
+                  onClick={() => setService(serviceInterest(p.id))}
                   className="group flex h-full flex-col rounded-3xl border border-border bg-surface p-6 text-text no-underline shadow-sm transition-shadow hover:shadow-md"
                 >
                   <span

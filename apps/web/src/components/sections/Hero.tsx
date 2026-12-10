@@ -2,9 +2,10 @@ import { ArrowRight } from 'lucide-react';
 import { ButtonLink } from '@/components/ui/Button';
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
 import { WorkCollage } from '@/components/illustrations/WorkCollage';
-import { whatsappHref } from '@/content/site';
+import { useSettings } from '@/lib/content';
 
 export function Hero() {
+  const { whatsappHref } = useSettings();
   return (
     <section
       aria-labelledby="hero-title"

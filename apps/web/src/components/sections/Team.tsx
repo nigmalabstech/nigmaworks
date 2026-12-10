@@ -1,10 +1,10 @@
-import type { TeamMember } from '@nigmaworks/shared';
 import { Section } from '@/components/ui/Section';
 import { Reveal } from '@/components/ui/Reveal';
 import { Avatar } from '@/components/ui/Avatar';
+import { useTeam } from '@/lib/content';
 
-export function Team({ members }: { members: TeamMember[] }) {
-  const sorted = [...members].sort((a, b) => a.order - b.order);
+export function Team() {
+  const sorted = [...useTeam()].sort((a, b) => a.order - b.order);
 
   return (
     <Section

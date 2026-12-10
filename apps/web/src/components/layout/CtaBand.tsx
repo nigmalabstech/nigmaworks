@@ -3,10 +3,11 @@ import { useLocation } from 'react-router';
 import { ButtonLink } from '@/components/ui/Button';
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
 import { HeroShapes } from '@/components/illustrations/HeroShapes';
-import { whatsappHref } from '@/content/site';
+import { useSettings } from '@/lib/content';
 
 /** Closing call to action shown above the footer on every page. */
 export function CtaBand() {
+  const { whatsappHref } = useSettings();
   const { pathname } = useLocation();
   const contactHref = pathname === '/' ? '#contact' : '/#contact';
 

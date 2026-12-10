@@ -1,9 +1,12 @@
 import { Mail, Phone } from 'lucide-react';
 import { AnimatedLogo } from '@/components/brand/AnimatedLogo';
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
-import { navLinks, phoneDisplay, settings, whatsappHref } from '@/content/site';
+import { navLinks } from '@/content/site';
+import { useSettings } from '@/lib/content';
 
 export function Footer() {
+  const settings = useSettings();
+  const { phoneDisplay, whatsappHref } = settings;
   return (
     <footer className="border-t border-border bg-surface">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">

@@ -5,7 +5,7 @@ import { ICONS } from '@/components/ui/icons';
 import { buttonClass } from '@/components/ui/Button';
 import { ShowcaseVideo } from '@/components/media/ShowcaseVideo';
 import { ModelTrainingAnimation } from '@/components/illustrations/ModelTrainingAnimation';
-import { aiServices } from '@/content/site';
+import { serviceInterest, useServices } from '@/lib/content';
 import { useContactPrefill } from '@/lib/contactPrefill';
 import { useStackedCards } from '@/hooks/useStackedCards';
 import foodTruckVideo from '@/assets/showcase/food-truck.mp4';
@@ -37,6 +37,7 @@ const MEDIA: Record<string, { node: ReactNode; caption: string }> = {
 
 export function AiServices() {
   const { setService } = useContactPrefill();
+  const aiServices = useServices('AI');
   const { itemRef, cardRef } = useStackedCards(aiServices.length);
 
   return (
@@ -66,7 +67,7 @@ export function AiServices() {
               <article
                 ref={cardRef(i)}
                 aria-labelledby={`${s.id}-title`}
-                className="grid origin-top overflow-hidden rounded-3xl border border-border bg-surface shadow-lg will-change-transform md:min-h-[26rem] md:grid-cols-2"
+                className={`grid origin-top overflow-hidden rounded-3xl border border-border bg-surface shadow-lg will-change-transform md:min-h-[26rem] ${media ? 'md:grid-cols-2' : ''}`}
               >
                 {media && (
                   <div className="flex flex-col border-b border-border bg-surface-tint md:border-r md:border-b-0">
@@ -110,7 +111,7 @@ export function AiServices() {
                   <div className="mt-auto pt-8">
                     <a
                       href="#contact"
-                      onClick={() => setService(s.interest)}
+                      onClick={() => setService(serviceInterest(s.id))}
                       className={buttonClass('outline')}
                     >
                       Enquire about {s.title.replace('AI ', '').toLowerCase()}

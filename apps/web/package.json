@@ -16,6 +16,7 @@
     "@fontsource-variable/lexend": "^5.3.1",
     "@hookform/resolvers": "^7.0.13",
     "@nigmaworks/shared": "*",
+    "@tanstack/react-query": "^5.108.7",
     "lucide-react": "*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
