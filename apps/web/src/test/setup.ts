@@ -31,3 +31,32 @@ vi.stubGlobal('matchMedia', (query: string) => ({
 }));
 
 afterEach(() => setSystemDark(false));
+
+// jsdom has no <dialog> modal support yet.
+if (typeof HTMLDialogElement !== 'undefined') {
+  HTMLDialogElement.prototype.showModal ??= function (this: HTMLDialogElement) {
+    this.open = true;
+  };
+  HTMLDialogElement.prototype.close ??= function (this: HTMLDialogElement) {
+    this.open = false;
+  };
+}
+
+// jsdom does not implement media playback: simulate play/pause and their events.
+if (typeof HTMLMediaElement !== 'undefined') {
+  Object.defineProperty(HTMLMediaElement.prototype, 'paused', {
+    configurable: true,
+    get(this: HTMLMediaElement & { _paused?: boolean }) {
+      return this._paused ?? true;
+    },
+  });
+  HTMLMediaElement.prototype.play = function (this: HTMLMediaElement & { _paused?: boolean }) {
+    this._paused = false;
+    this.dispatchEvent(new Event('play'));
+    return Promise.resolve();
+  };
+  HTMLMediaElement.prototype.pause = function (this: HTMLMediaElement & { _paused?: boolean }) {
+    this._paused = true;
+    this.dispatchEvent(new Event('pause'));
+  };
+}

@@ -67,7 +67,7 @@ Tooling: ESLint (typescript-eslint, react-hooks, jsx-a11y), Prettier, Husky + li
 
 ## 3. Frontend (`apps/web`)
 
-**Stack:** Vite, React Router, Tailwind CSS v4 (tokens mapped to the CSS variables above), TanStack Query (API data), React Hook Form + zod (forms, shared schema), Framer Motion (subtle reveal animations, turned off under `prefers-reduced-motion`), lucide-react icons.
+**Stack:** Vite, React Router, Tailwind CSS v4 (tokens mapped to the CSS variables above), TanStack Query (API data), React Hook Form + zod (forms, shared schema), a small IntersectionObserver + CSS `Reveal` component for subtle reveal animations (turned off under `prefers-reduced-motion`; chosen over Framer Motion to keep the bundle small), lucide-react icons.
 
 **Routes**
 

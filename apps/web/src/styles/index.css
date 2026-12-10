@@ -65,6 +65,21 @@
   color-scheme: dark;
 }
 
+@theme {
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 10s ease-in-out infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0) rotate(var(--float-rotate, 0deg));
+    }
+    50% {
+      transform: translateY(-10px) rotate(var(--float-rotate, 0deg));
+    }
+  }
+}
+
 @theme inline {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Lexend Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
@@ -140,6 +155,128 @@
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/*
+ * Model-training illustration (components/illustrations/ModelTrainingAnimation.tsx).
+ * Each keyframe ends on the finished state, so reduced motion shows the completed picture.
+ */
+@layer components {
+  .nn-signal {
+    stroke-dasharray: 6 18;
+    animation: nn-flow 1.6s linear infinite;
+  }
+
+  .nn-node {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: nn-pulse 2.4s ease-in-out infinite;
+  }
+
+  .nn-scan {
+    animation: nn-scan 5s ease-in-out infinite;
+  }
+
+  .nn-pop {
+    animation: nn-pop 5s ease-in-out infinite;
+  }
+
+  .nn-sweep {
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: nn-sweep 5s ease-in-out infinite;
+  }
+
+  .nn-draw {
+    stroke-dasharray: 1;
+    animation: nn-draw 5s ease-in-out infinite;
+  }
+
+  .nn-fill {
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: nn-fill 5s ease-in-out infinite;
+  }
+
+  @keyframes nn-flow {
+    to {
+      stroke-dashoffset: -24;
+    }
+  }
+
+  @keyframes nn-pulse {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.18);
+    }
+  }
+
+  @keyframes nn-scan {
+    0% {
+      transform: translate(-30px, -22px);
+      opacity: 0;
+    }
+    15% {
+      opacity: 1;
+    }
+    35% {
+      transform: translate(26px, -10px);
+    }
+    55%,
+    100% {
+      transform: translate(0, 0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes nn-pop {
+    0%,
+    55% {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    65%,
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes nn-sweep {
+    0%,
+    10% {
+      transform: scaleX(0);
+    }
+    50%,
+    100% {
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes nn-draw {
+    0%,
+    10% {
+      stroke-dashoffset: 1;
+    }
+    70%,
+    100% {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes nn-fill {
+    0%,
+    10% {
+      transform: scaleX(0.15);
+    }
+    70%,
+    100% {
+      transform: scaleX(1);
     }
   }
 }
