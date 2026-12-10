@@ -58,7 +58,37 @@ export class ContactService {
     await Promise.allSettled([...this.pending]);
   }
 
+  /**
+   * Sends the team notification again (from the admin inbox) and records the outcome.
+   * Returns false if it failed; the reason is stored on the message.
+   */
+  async resend(id: string): Promise<boolean> {
+    const msg = await this.prisma.contactMessage.findUniqueOrThrow({ where: { id } });
+    return this.notifyTeam({
+      id: msg.id,
+      createdAt: msg.createdAt,
+      name: msg.name,
+      email: msg.email,
+      company: msg.company ?? undefined,
+      service: (msg.service ?? undefined) as ContactMessageInput['service'],
+      message: msg.message,
+    });
+  }
+
   private async sendEmails(msg: ContactMessageInput & { id: string; createdAt: Date }) {
+    if (!(await this.notifyTeam(msg))) return;
+    if (this.env.CONTACT_AUTOREPLY) {
+      await this.mail
+        .send({ to: msg.email, ...autoReplyEmail(msg.name) })
+        .catch((err: unknown) =>
+          this.logger.warn(`Auto-reply failed for message ${msg.id}: ${String(err)}`),
+        );
+    }
+  }
+
+  private async notifyTeam(
+    msg: ContactMessageInput & { id: string; createdAt: Date },
+  ): Promise<boolean> {
     try {
       await this.mail.send({ to: this.env.CONTACT_TO, ...notificationEmail(msg) });
       await this.prisma.contactMessage.update({
@@ -74,16 +104,9 @@ export class ContactService {
       await this.prisma.contactMessage
         .update({ where: { id: msg.id }, data: { emailError: reason.slice(0, 500) } })
         .catch(() => undefined);
-      return;
+      return false;
     }
-
-    if (this.env.CONTACT_AUTOREPLY) {
-      await this.mail
-        .send({ to: msg.email, ...autoReplyEmail(msg.name) })
-        .catch((err: unknown) =>
-          this.logger.warn(`Auto-reply failed for message ${msg.id}: ${String(err)}`),
-        );
-    }
+    return this.mail.enabled;
   }
 
   private hashIp(ip: string): string {

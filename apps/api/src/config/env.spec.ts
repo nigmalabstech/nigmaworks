@@ -14,13 +14,16 @@ describe('loadEnv', () => {
 
 describe('loadEnv in production', () => {
   it('requires a real IP salt and SMTP settings', () => {
-    expect(() => loadEnv({ NODE_ENV: 'production' })).toThrow(/IP_HASH_SALT[\s\S]*SMTP_HOST/);
+    expect(() => loadEnv({ NODE_ENV: 'production' })).toThrow(
+      /IP_HASH_SALT[\s\S]*JWT_SECRET[\s\S]*SMTP_HOST/,
+    );
   });
 
   it('accepts a complete production config', () => {
     const env = loadEnv({
       NODE_ENV: 'production',
       IP_HASH_SALT: 'a-long-random-salt-value',
+      JWT_SECRET: 'x'.repeat(32),
       SMTP_HOST: 'mail.example.com',
       CONTACT_AUTOREPLY: 'false',
     });

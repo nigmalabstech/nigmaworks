@@ -49,6 +49,16 @@ and point `DATABASE_URL` (and optionally `DATABASE_URL_TEST`) at them.
 - Sender IPs are stored only as salted hashes.
 - The e2e tests (`apps/api/test`) run against `nigmaworks_test` and empty it between tests.
 
+## Admin (Phase 5)
+
+The admin lives at `/admin`: an inbox for contact-form messages, and editors for the team, services and site settings (including the Fitstyle link). There is no public sign-up. Create or reset an admin account from the command line; it asks for the password twice and never shows it:
+
+```bash
+npm run admin:create -w @nigmaworks/api -- --email nigmalabstech@gmail.com
+```
+
+Passwords must be at least 12 characters. Sign-in is a secure, http-only cookie that lasts `SESSION_HOURS` (default 8); sign-in attempts are rate-limited. Uploaded photos are re-encoded to WebP (max 800 px) and stored in `UPLOAD_DIR`.
+
 ## Scripts (run from the repo root)
 
 | Command                             | Does                             |

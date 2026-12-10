@@ -13,6 +13,7 @@ export class FakeMail {
   sent: SendMailOptions[] = [];
   failWith?: Error;
   enabled = true;
+
   async send(options: SendMailOptions) {
     if (this.failWith) throw this.failWith;
     this.sent.push(options);

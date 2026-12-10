@@ -11,6 +11,11 @@ const queryClient = createQueryClient();
 
 const router = createBrowserRouter([
   {
+    // The admin lives outside the public layout and is loaded only when visited.
+    path: '/admin/*',
+    lazy: async () => ({ Component: (await import('@/features/admin/AdminApp')).AdminApp }),
+  },
+  {
     element: <RootLayout />,
     children: [
       { path: '/', element: <Home /> },

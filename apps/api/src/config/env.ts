@@ -25,6 +25,16 @@ export const envSchema = z
     DATABASE_URL: z
       .string()
       .default('postgresql://nigmaworks:nigmaworks@localhost:5433/nigmaworks'),
+    /** Signs admin session cookies. Must be a long random string in production. */
+    JWT_SECRET: z.string().default('dev-only-jwt-secret-change-me'),
+    /** How long an admin stays signed in. */
+    SESSION_HOURS: z.coerce
+      .number()
+      .positive()
+      .max(24 * 30)
+      .default(8),
+    /** Where uploaded images are stored (served at /uploads). */
+    UPLOAD_DIR: z.string().default('uploads'),
     /** Salt for hashing sender IPs. Must be a long random string in production. */
     IP_HASH_SALT: z.string().default('dev-only-salt'),
 
@@ -46,6 +56,13 @@ export const envSchema = z
         code: 'custom',
         path: ['IP_HASH_SALT'],
         message: 'Set a random IP_HASH_SALT of at least 16 characters in production',
+      });
+    }
+    if (env.JWT_SECRET === 'dev-only-jwt-secret-change-me' || env.JWT_SECRET.length < 32) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['JWT_SECRET'],
+        message: 'Set a random JWT_SECRET of at least 32 characters in production',
       });
     }
     if (!env.SMTP_HOST) {
