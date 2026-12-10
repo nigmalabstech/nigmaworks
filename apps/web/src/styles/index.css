@@ -1,0 +1,145 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/lexend';
+
+/*
+ * NigmaWorks design tokens
+ * ------------------------
+ * Brand palette: logo hexes are exact (from the logo SVG); poster hexes are sampled.
+ * Semantic tokens use light-dark(), so the device theme applies even before JS runs.
+ * The inline script in index.html sets data-theme to the resolved theme, which pins
+ * color-scheme and powers Tailwind's `dark:` variant.
+ *
+ * Every text/background pair is checked for WCAG AA in src/styles/tokens.test.ts.
+ */
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+:root {
+  color-scheme: light dark;
+
+  /* Brand palette (raw) */
+  --brand-indigo-950: #12153f;
+  --brand-indigo-900: #232770;
+  --brand-indigo-600: #3f45b0;
+  --brand-indigo-400: #6b73dc;
+  --brand-indigo-50: #e7e9fa;
+  --brand-amber-500: #ffb000;
+  --brand-sky-200: #b6ecfb;
+  --brand-sun-300: #f3dc78;
+  --brand-mint-400: #6cc58e;
+  --brand-peach-300: #f8a97e;
+  --brand-magenta-600: #d1005a;
+
+  /* Semantic tokens: light-dark(<light>, <dark>) */
+  --bg: light-dark(#f7f8fe, #12153f);
+  --surface: light-dark(#ffffff, #1b1f55);
+  --surface-tint: light-dark(#e7e9fa, #232770);
+  --text: light-dark(#1b1e45, #eef0ff);
+  --heading: light-dark(#232770, #ffffff);
+  --muted: light-dark(#4e5275, #b9bde3);
+  --border: light-dark(#d5d8f2, #343a80);
+  --primary: light-dark(#3f45b0, #9aa0f5);
+  --primary-hover: light-dark(#323894, #b3b8fa);
+  --on-primary: light-dark(#ffffff, #12153f);
+  --link: light-dark(#3f45b0, #aeb3f8);
+  --accent: #ffb000;
+  --on-accent: #232770;
+  --highlight: light-dark(#3f45b0, #f3dc78);
+  --secondary: light-dark(#c4004f, #ff6fa6);
+  --on-secondary: light-dark(#ffffff, #12153f);
+  --focus-ring: light-dark(#3f45b0, #ffb000);
+  --logo-word: light-dark(#232770, #eef0ff);
+  --logo-word-2: light-dark(#3f45b0, #aeb3f8);
+
+  /* Hero gradient, from the poster */
+  --hero-from: light-dark(#d4f3fd, #1b1f55);
+  --hero-to: light-dark(#e7e9fa, #12153f);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Lexend Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-tint: var(--surface-tint);
+  --color-text: var(--text);
+  --color-heading: var(--heading);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-link: var(--link);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-highlight: var(--highlight);
+  --color-secondary: var(--secondary);
+  --color-on-secondary: var(--on-secondary);
+  --color-focus: var(--focus-ring);
+
+  --color-brand-indigo-950: var(--brand-indigo-950);
+  --color-brand-indigo-900: var(--brand-indigo-900);
+  --color-brand-indigo-600: var(--brand-indigo-600);
+  --color-brand-indigo-400: var(--brand-indigo-400);
+  --color-brand-indigo-50: var(--brand-indigo-50);
+  --color-brand-amber-500: var(--brand-amber-500);
+  --color-brand-sky-200: var(--brand-sky-200);
+  --color-brand-sun-300: var(--brand-sun-300);
+  --color-brand-mint-400: var(--brand-mint-400);
+  --color-brand-peach-300: var(--brand-peach-300);
+  --color-brand-magenta-600: var(--brand-magenta-600);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-bg font-sans text-text antialiased;
+    min-height: 100dvh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-heading;
+    text-wrap: balance;
+  }
+
+  a {
+    @apply text-link;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NigmaWorks — We build what your brand needs</title>
+    <meta
+      name="description"
+      content="NigmaWorks is a Nigerian software studio: AI video creation, AI model training, and web, mobile and desktop apps for brands, creators and businesses."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f8fe" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#12153f" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!--
+      Apply the saved theme before first paint so there is no flash.
+      Keep in sync with src/lib/theme.tsx (STORAGE_KEY and resolve logic).
+    -->
+    <script>
+      (function () {
+        try {
+          var pref = localStorage.getItem('nw-theme');
+          if (pref !== 'light' && pref !== 'dark') pref = 'system';
+          var dark =
+            pref === 'dark' ||
+            (pref === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var root = document.documentElement;
+          root.dataset.theme = dark ? 'dark' : 'light';
+          root.dataset.themePref = pref;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
