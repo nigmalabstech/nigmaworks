@@ -1,4 +1,4 @@
-# Local development database. Production compose (api + nginx) arrives in Phase 6.
+# Local development database. Production is infra/docker-compose.prod.yml (docs/DEPLOY.md).
 # Published on port 5433 so it never clashes with a Postgres already installed on 5432.
 services:
   postgres:

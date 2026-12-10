@@ -9,6 +9,7 @@ import {
   WORKS_LETTERS,
   WORKS_TRANSFORM,
 } from './logoPaths';
+import { useClientValue } from '@/hooks/useClientValue';
 
 /** Where each square piece flies in from (logo units, degrees). */
 const ENTRANCES: Record<(typeof PIECES)[number]['id'], { x: number; y: number; r: number }> = {
@@ -52,9 +53,13 @@ function reducedMotion() {
  */
 export function AnimatedLogo({ className = '' }: { className?: string }) {
   const ref = useRef<HTMLButtonElement>(null);
-  const [phase, setPhase] = useState<Phase>(() =>
-    typeof IntersectionObserver === 'undefined' || reducedMotion() ? 'static' : 'waiting',
+  const [playPhase, setPhase] = useState<Exclude<Phase, 'static'>>('waiting');
+  // Prerendered as 'waiting' (hidden only once JS runs); static when it can't or shouldn't move.
+  const staticLogo = useClientValue(
+    () => typeof IntersectionObserver === 'undefined' || reducedMotion(),
+    false,
   );
+  const phase: Phase = staticLogo ? 'static' : playPhase;
   const [run, setRun] = useState(0);
   const vibrateTimer = useRef<number>(undefined);
 

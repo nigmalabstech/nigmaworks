@@ -54,8 +54,8 @@ NigmaWorksWebsite/
 ├─ packages/
 │  └─ shared/         # zod schemas + TS types shared by web & api (contact payload, Team, Service, Settings)
 ├─ infra/
-│  ├─ docker-compose.yml   # postgres, api, nginx(web build)
-│  └─ nginx/default.conf
+│  ├─ docker-compose.prod.yml   # postgres, api, caddy (web build + HTTPS)
+│  └─ Caddyfile
 ├─ .github/workflows/ci.yml  # lint, typecheck, test, build
 ├─ .editorconfig  .prettierrc  eslint.config.js  tsconfig.base.json
 └─ README.md
@@ -153,8 +153,8 @@ Tooling: ESLint (typescript-eslint, react-hooks, jsx-a11y), Prettier, Husky + li
 
 Recommended: a **Whogohost VPS** (Ubuntu 24.04), because NestJS needs a long-running Node process and PostgreSQL.
 
-- Docker Compose: `postgres` (named volume), `api` (Node 22 alpine, runs `prisma migrate deploy` on start), and `nginx` (serves the `apps/web` build, proxies `/api` and `/uploads` to the api).
-- TLS with Let's Encrypt (certbot); HTTP→HTTPS redirect; gzip/brotli; long cache headers for hashed assets.
+- Docker Compose: `postgres` (named volume), `api` (Node 24 alpine, runs `prisma migrate deploy` on start), and `web` (serves the `apps/web` build, proxies `/api` and `/uploads` to the api).
+- _Built:_ Caddy instead of nginx + certbot: it obtains and renews Let's Encrypt certificates itself, so there is no certbot cron to maintain. HTTP→HTTPS redirect; zstd/gzip; long cache headers for hashed assets. Full steps in `docs/DEPLOY.md`.
 - Domain DNS managed in Whogohost; SPF/DKIM/DMARC records for email.
 - Nightly `pg_dump` cron job, plus backups of the uploads volume (keep 7 days, copied off-box).
 - CI (GitHub Actions) runs lint, typecheck, tests and build. Deploys by SSH: pull, `docker compose up -d --build`.

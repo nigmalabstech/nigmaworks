@@ -1,3 +1,4 @@
+import axe from 'axe-core';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { QueryClientProvider } from '@tanstack/react-query';
@@ -246,5 +247,57 @@ describe('moveId', () => {
     expect(moveId(['a', 'b', 'c'], 'b', -1)).toEqual(['b', 'a', 'c']);
     expect(moveId(['a', 'b', 'c'], 'b', 1)).toEqual(['a', 'c', 'b']);
     expect(moveId(['a', 'b'], 'a', -1)).toEqual(['a', 'b']);
+  });
+});
+
+describe('admin accessibility', () => {
+  const pages: [string, string | RegExp][] = [
+    ['/admin/login', /sign in to the admin/i],
+    ['/admin?m=m1', 'Chioma Obi'],
+    ['/admin/team', 'Team'],
+    ['/admin/services', 'Services'],
+    ['/admin/settings', 'Settings'],
+  ];
+
+  it.each(pages)('%s has no detectable violations', async (path, heading) => {
+    const signedIn = path !== '/admin/login';
+    mockApi({
+      'GET /auth/me': signedIn ? { body: ME } : { status: 401 },
+      'GET /admin/messages': { body: messages },
+      'PATCH /admin/messages/m1': { body: { ...messages.items[0], status: 'READ' } },
+      'GET /admin/team': { body: team },
+      'GET /admin/services': {
+        body: [
+          {
+            id: 'ai-video',
+            category: 'AI',
+            title: 'AI Video Creation',
+            audience: null,
+            summary: 'Short films and adverts.',
+            tags: ['Ads'],
+            icon: 'clapperboard',
+            order: 0,
+            isPublished: true,
+          },
+        ],
+      },
+      'GET /admin/settings': {
+        body: {
+          fitstyleUrl: '',
+          contactEmail: 'a@example.com',
+          phone: '+2349169092924',
+          whatsapp: '2349169092924',
+        },
+      },
+    });
+    renderAdmin(path);
+    await screen.findByRole('heading', { name: heading });
+    const results = await axe.run(document.body, {
+      // jsdom cannot compute colours; contrast is covered by styles/tokens.test.ts.
+      rules: { 'color-contrast': { enabled: false } },
+    });
+    expect(
+      results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`),
+    ).toEqual([]);
   });
 });

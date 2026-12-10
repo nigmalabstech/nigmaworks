@@ -302,12 +302,12 @@
     transform-origin: center;
   }
 
-  /* Before it scrolls into view: hide everything that will animate in. */
-  .flogo-wait .flogo-piece,
-  .flogo-wait .flogo-final,
-  .flogo-wait .flogo-letter,
-  .flogo-wait .flogo-ring,
-  .flogo-wait .flogo-spark {
+  /* Before it scrolls into view (and only when JS runs to play it): hide what animates in. */
+  [data-js] .flogo-wait .flogo-piece,
+  [data-js] .flogo-wait .flogo-final,
+  [data-js] .flogo-wait .flogo-letter,
+  [data-js] .flogo-wait .flogo-ring,
+  [data-js] .flogo-wait .flogo-spark {
     opacity: 0;
   }
 
@@ -414,4 +414,15 @@
       transform: none;
     }
   }
+}
+
+/* Scroll-in reveal (components/ui/Reveal.tsx). Hidden only when JavaScript can show it again. */
+.reveal {
+  transition:
+    opacity 0.7s ease-out,
+    translate 0.7s ease-out;
+}
+[data-js] .reveal:not([data-shown]) {
+  opacity: 0;
+  translate: 0 1.5rem;
 }

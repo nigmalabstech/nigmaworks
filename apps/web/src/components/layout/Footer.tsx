@@ -69,7 +69,8 @@ export function Footer() {
       </div>
       <div className="border-t border-border">
         <p className="mx-auto max-w-6xl px-4 py-6 text-sm text-muted sm:px-6">
-          © {new Date().getFullYear()} NigmaWorks. Proudly built in Nigeria.
+          © <span suppressHydrationWarning>{new Date().getFullYear()}</span> NigmaWorks. Proudly
+          built in Nigeria.
         </p>
       </div>
       {/* Signature: the full logo at (almost) full width, assembling itself as you arrive. */}

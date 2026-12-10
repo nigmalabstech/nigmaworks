@@ -9,3 +9,5 @@ coverage
 apps/api/uploads
 *.tsbuildinfo
 apps/api/src/generated
+dist-server
+infra/production.env

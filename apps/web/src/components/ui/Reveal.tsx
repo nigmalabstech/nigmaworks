@@ -1,13 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
+import { useClientValue } from '@/hooks/useClientValue';
 
 /**
- * Fades content up as it scrolls into view. Content is visible by default when
- * IntersectionObserver is missing, and the global reduced-motion rule removes the motion.
+ * Fades content up as it scrolls into view. The hidden starting state is CSS that applies only
+ * once JavaScript runs (`[data-js]`), so prerendered HTML stays readable without it. Content is
+ * shown at once when IntersectionObserver is missing; the reduced-motion rule removes the motion.
  */
 export function Reveal({ children, className = '' }: { children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [shown, setShown] = useState(() => typeof IntersectionObserver === 'undefined');
+  const [seen, setSeen] = useState(false);
+  const canObserve = useClientValue(() => typeof IntersectionObserver !== 'undefined', true);
+  const shown = seen || !canObserve;
 
   useEffect(() => {
     const el = ref.current;
@@ -15,7 +19,7 @@ export function Reveal({ children, className = '' }: { children: ReactNode; clas
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry?.isIntersecting) {
-          setShown(true);
+          setSeen(true);
           io.disconnect();
         }
       },
@@ -26,12 +30,7 @@ export function Reveal({ children, className = '' }: { children: ReactNode; clas
   }, [shown]);
 
   return (
-    <div
-      ref={ref}
-      className={`transition-[opacity,translate] duration-700 ease-out ${
-        shown ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
-      } ${className}`}
-    >
+    <div ref={ref} data-shown={shown || undefined} className={`reveal ${className}`}>
       {children}
     </div>
   );

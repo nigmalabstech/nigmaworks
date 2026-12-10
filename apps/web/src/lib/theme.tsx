@@ -1,4 +1,11 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useSyncExternalStore,
+} from 'react';
 import type { ReactNode } from 'react';
 
 export type ThemePreference = 'system' | 'light' | 'dark';
@@ -8,12 +15,15 @@ export type ResolvedTheme = 'light' | 'dark';
 export const STORAGE_KEY = 'nw-theme';
 const DARK_QUERY = '(prefers-color-scheme: dark)';
 
+/** Used only when localStorage is unavailable (some private modes). */
+let sessionPreference: ThemePreference = 'system';
+
 function readPreference(): ThemePreference {
   try {
     const v = localStorage.getItem(STORAGE_KEY);
     return v === 'light' || v === 'dark' ? v : 'system';
   } catch {
-    return 'system';
+    return sessionPreference;
   }
 }
 
@@ -33,34 +43,58 @@ interface ThemeContextValue {
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
-export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [preference, setPreferenceState] = useState<ThemePreference>(readPreference);
-  const [system, setSystem] = useState<ResolvedTheme>(systemTheme);
+const prefListeners = new Set<() => void>();
 
-  // Follow the device theme live (e.g. OS switches to dark at sunset).
+function subscribePreference(onChange: () => void) {
+  prefListeners.add(onChange);
+  window.addEventListener('storage', onChange); // another tab changed it
+  return () => {
+    prefListeners.delete(onChange);
+    window.removeEventListener('storage', onChange);
+  };
+}
+
+function subscribeSystem(onChange: () => void) {
+  const mql = window.matchMedia(DARK_QUERY);
+  mql.addEventListener('change', onChange);
+  return () => mql.removeEventListener('change', onChange);
+}
+
+/** Puts the theme on <html>, as the inline script in index.html does before first paint. */
+function applyTheme(pref: ThemePreference) {
+  const root = document.documentElement;
+  root.dataset.theme = resolveTheme(pref, systemTheme());
+  root.dataset.themePref = pref;
+}
+
+export function ThemeProvider({ children }: { children: ReactNode }) {
+  // Prerendered HTML (and hydration) use 'system' and light; the real values follow at once.
+  const preference = useSyncExternalStore<ThemePreference>(
+    subscribePreference,
+    readPreference,
+    () => 'system',
+  );
+  const system = useSyncExternalStore<ResolvedTheme>(subscribeSystem, systemTheme, () => 'light');
+
+  // Apply once (normally already done by the inline script), then follow the device theme
+  // live, e.g. when the OS switches to dark at sunset.
   useEffect(() => {
-    const mql = window.matchMedia(DARK_QUERY);
-    const onChange = (e: MediaQueryListEvent) => setSystem(e.matches ? 'dark' : 'light');
-    mql.addEventListener('change', onChange);
-    return () => mql.removeEventListener('change', onChange);
+    applyTheme(readPreference());
+    return subscribeSystem(() => applyTheme(readPreference()));
   }, []);
 
   const resolved = resolveTheme(preference, system);
 
-  useEffect(() => {
-    const root = document.documentElement;
-    root.dataset.theme = resolved;
-    root.dataset.themePref = preference;
-  }, [resolved, preference]);
-
   const setPreference = useCallback((pref: ThemePreference) => {
-    setPreferenceState(pref);
     try {
       if (pref === 'system') localStorage.removeItem(STORAGE_KEY);
       else localStorage.setItem(STORAGE_KEY, pref);
     } catch {
-      /* storage unavailable (private mode): theme still applies for this visit */
+      /* storage unavailable (private mode): the theme still applies for this visit */
+      sessionPreference = pref;
     }
+    applyTheme(pref);
+    prefListeners.forEach((notify) => notify());
   }, []);
 
   const value = useMemo(

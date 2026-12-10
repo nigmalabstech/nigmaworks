@@ -1,0 +1,46 @@
+# Caddy serves the site over HTTPS, getting and renewing Let's Encrypt certificates by itself.
+# SITE_DOMAIN and ACME_EMAIL come from infra/production.env (see docs/DEPLOY.md).
+{
+	email {$ACME_EMAIL}
+}
+
+www.{$SITE_DOMAIN} {
+	redir https://{$SITE_DOMAIN}{uri} permanent
+}
+
+{$SITE_DOMAIN} {
+	encode zstd gzip
+	header Strict-Transport-Security "max-age=31536000"
+	header -Server
+
+	# The API sets its own security headers (helmet). Uploads are capped at 3 MB by the API.
+	request_body /api/* {
+		max_size 4MB
+	}
+	handle /api/* {
+		reverse_proxy api:3000
+	}
+	handle /uploads/* {
+		reverse_proxy api:3000
+	}
+
+	# The website. "/" is the prerendered home page; every other page route gets the app shell.
+	handle {
+		root * /srv
+		header {
+			X-Content-Type-Options "nosniff"
+			X-Frame-Options "DENY"
+			Referrer-Policy "strict-origin-when-cross-origin"
+			Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		}
+		@hashed path /assets/*
+		header @hashed Cache-Control "public, max-age=31536000, immutable"
+		@pages path / /index.html /app.html
+		header @pages Cache-Control "no-cache"
+		# "/" is the prerendered page; try_files would not count the folder "/" as a file.
+		@home path /
+		rewrite @home /index.html
+		try_files {path} /app.html
+		file_server
+	}
+}

@@ -29,6 +29,8 @@
           root.dataset.theme = dark ? 'dark' : 'light';
           root.dataset.themePref = pref;
         } catch (e) {}
+        // Scroll-in effects hide content only when JavaScript is running to reveal it again.
+        document.documentElement.setAttribute('data-js', '');
       })();
     </script>
   </head>

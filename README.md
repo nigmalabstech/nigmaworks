@@ -59,6 +59,12 @@ npm run admin:create -w @nigmaworks/api -- --email nigmalabstech@gmail.com
 
 Passwords must be at least 12 characters. Sign-in is a secure, http-only cookie that lasts `SESSION_HOURS` (default 8); sign-in attempts are rate-limited. Uploaded photos are re-encoded to WebP (max 800 px) and stored in `UPLOAD_DIR`.
 
+## Production
+
+`npm run build` prerenders the home page to HTML (`apps/web/scripts/prerender.mjs`) with link-preview tags, structured data and a content security policy. Set `SITE_URL` (e.g. `SITE_URL=https://example.com`) for the sitemap and absolute preview links. `npm run preview -w @nigmaworks/web` serves the build the way production does.
+
+Deployment (Docker: PostgreSQL, the API, and Caddy for HTTPS) is in [docs/DEPLOY.md](docs/DEPLOY.md).
+
 ## Scripts (run from the repo root)
 
 | Command                             | Does                             |
